@@ -2344,7 +2344,7 @@ async function hqraShowMemberLogins(){hqraMsgBoxInit();
 }
 function hqraLoginCfg(){let c={};try{c=JSON.parse(localStorage.getItem("hqra_msg_cfg_v1")||"{}")}catch(e){}
   let cp="";try{cp=(JSON.parse(localStorage.getItem(CONTACT_KEY)||"{}").phone)||""}catch(e){}
-  return {apk:c.apk||"https://hqrafoundation.github.io/hqrafoundation/HQRA-Member.apk",phone:c.phone||cp||"",who:c.who||"নাহিদ আত্তারী"}}
+  return {apk:c.apk||"https://hqra-foundation.github.io/hqrafoundation/HQRA-Member.apk",phone:c.phone||cp||"",who:c.who||"নাহিদ আত্তারী"}}
 function hqraEditMsgCfg(){const c=hqraLoginCfg();
   const apk=prompt("অ্যাপ ডাউনলোড লিংক:",c.apk);if(apk===null)return;
   const ph=prompt("সহায়তার ফোন নম্বর (বার্তার নিচে যাবে):",c.phone);if(ph===null)return;
@@ -2386,7 +2386,7 @@ _ক্যাশিয়ার_
 function hqraMsgTpl(){try{var t=localStorage.getItem("hqra_msg_tpl_v1");if(!t||t.indexOf("{লিংক}")>=0||t.indexOf("১০০%")>=0||t.indexOf("nahidattari609")>=0)return HQRA_MSG_DEFAULT;return t}catch(e){return HQRA_MSG_DEFAULT}}
 function hqraLoginText(r){const c=hqraLoginCfg();let t=hqraMsgTpl();
   if(!c.phone)t=t.split("\n").filter(l=>!l.includes("{ফোন}")).join("\n");
-  return t.split("{নাম}").join(r.name||"সদস্য").split("{আইডি}").join(r.memberNo||"").split("{পাসওয়ার্ড}").join(r.password||"").split("{লিংক}").join(c.apk).split("{ওয়েবসাইট}").join("https://hqrafoundation.github.io/hqrafoundation/").split("{ফোন}").join(c.phone).split("{প্রেরক}").join(c.who)}
+  return t.split("{নাম}").join(r.name||"সদস্য").split("{আইডি}").join(r.memberNo||"").split("{পাসওয়ার্ড}").join(r.password||"").split("{লিংক}").join(c.apk).split("{ওয়েবসাইট}").join("https://hqra-foundation.github.io/hqrafoundation/").split("{ফোন}").join(c.phone).split("{প্রেরক}").join(c.who)}
 function hqraMsgBoxInit(){const b=document.getElementById("msgTplBox");if(b&&!b.dataset.i){b.dataset.i=1;b.value=hqraMsgTpl()}}
 function hqraMsgSave(){const b=document.getElementById("msgTplBox");if(!b)return;try{localStorage.setItem("hqra_msg_tpl_v1",b.value)}catch(e){}alert("বার্তার লেখা সংরক্ষণ হয়েছে। এখন থেকে হোয়াটসঅ্যাপ ও কপি বাটনে এই লেখা যাবে।")}
 function hqraMsgReset(){if(!confirm("আসল লেখায় ফিরবেন?"))return;try{localStorage.removeItem("hqra_msg_tpl_v1")}catch(e){}const b=document.getElementById("msgTplBox");if(b)b.value=HQRA_MSG_DEFAULT}
@@ -4339,7 +4339,7 @@ function renderUse(){var b=A('hqUseBody');var N=members.length,li=0,no=0,pc=0,in
  b.innerHTML=h}
 window.hqUseFilter=function(v){U.filter=v;renderUse()};
 window.hqReqDel=async function(id){if(!confirm('অনুরোধটি বাতিল করবেন?'))return;try{await hqraDelete('hqra_resetRequests',id);U.req=U.req.filter(function(r){return r.id!==id});renderUse()}catch(e){alert('ব্যর্থ: '+e.message)}};
-window.hqRemind=function(i){var m=members[i];var t='আসসালামু আলাইকুম '+m.name+',\nHQRA ফাউন্ডেশনের সদস্য অ্যাপে এখনো আপনি ঢোকেননি। অনুগ্রহ করে লগইন করে আপনার হিসাব দেখে নিন।\n🌐 https://hqrafoundation.github.io/hqrafoundation/\nলগইনে সমস্যা হলে জানাবেন।';var u=waUrl(m,t);if(!u){alert('এই সদস্যের ফোন নম্বর নেই।');return}openUrl(u)};
+window.hqRemind=function(i){var m=members[i];var t='আসসালামু আলাইকুম '+m.name+',\nHQRA ফাউন্ডেশনের সদস্য অ্যাপে এখনো আপনি ঢোকেননি। অনুগ্রহ করে লগইন করে আপনার হিসাব দেখে নিন।\n🌐 https://hqra-foundation.github.io/hqrafoundation/\nলগইনে সমস্যা হলে জানাবেন।';var u=waUrl(m,t);if(!u){alert('এই সদস্যের ফোন নম্বর নেই।');return}openUrl(u)};
 window.hqPwReset=async function(i){var m=members[i];if(!m)return;if(!hqraCloudSession){alert('আগে ক্লাউডে লগইন করুন।');return}
  if(!confirm(m.name+' — নতুন পাসওয়ার্ড তৈরি করবেন? আগেরটা আর কাজ করবে না।'))return;
  var key=keyOf(m,i);
@@ -4355,7 +4355,7 @@ window.hqPwReset=async function(i){var m=members[i];if(!m)return;if(!hqraCloudSe
   for(var q=0;q<U.req.length;q++){var d2=(String(U.req[q].memberNo).match(/(\d+)\D*$/)||[])[1];if(d2&&dgs&&Number(d2)===Number(dgs)){try{await hqraDelete('hqra_resetRequests',U.req[q].id)}catch(e){}}}
   U.req=U.req.filter(function(r){var d2=(String(r.memberNo).match(/(\d+)\D*$/)||[])[1];return !(d2&&dgs&&Number(d2)===Number(dgs))});
   log('reset','পাসওয়ার্ড রিসেট: '+m.name+' ('+memberNoFor(m,i)+')');
-  var t='*আসসালামু আলাইকুম '+m.name+',*\nআপনার নতুন লগইন তথ্য:\n🆔 সদস্য নম্বর: '+(lg.memberNo||memberNoFor(m,i))+'\n🔑 নতুন পাসওয়ার্ড: '+np+'\n\nলগইনের পর প্রোফাইল → "পাসওয়ার্ড বদলান" থেকে নিজের পছন্দের পাসওয়ার্ড দিয়ে নিন।\n🌐 https://hqrafoundation.github.io/hqrafoundation/';
+  var t='*আসসালামু আলাইকুম '+m.name+',*\nআপনার নতুন লগইন তথ্য:\n🆔 সদস্য নম্বর: '+(lg.memberNo||memberNoFor(m,i))+'\n🔑 নতুন পাসওয়ার্ড: '+np+'\n\nলগইনের পর প্রোফাইল → "পাসওয়ার্ড বদলান" থেকে নিজের পছন্দের পাসওয়ার্ড দিয়ে নিন।\n🌐 https://hqra-foundation.github.io/hqrafoundation/';
   renderUse();
   var u=waUrl(m,t);
   if(u&&confirm('✅ নতুন পাসওয়ার্ড: '+np+'\n\nWhatsApp-এ সদস্যকে পাঠাবেন?'))openUrl(u);else if(!u)alert('✅ নতুন পাসওয়ার্ড: '+np+'\n(ফোন নম্বর নেই, নিজে জানিয়ে দিন)');
@@ -4516,7 +4516,7 @@ function mlabel(s){return EM[s]||s||'-'}
 function mailHtml(o){
  var rows=o.rows.map(function(r){return '<tr><td style="padding:7px 10px;border-bottom:1px solid #e5e7eb;color:#065f46;font-weight:700;width:42%">'+E(r[0])+'</td><td style="padding:7px 10px;border-bottom:1px solid #e5e7eb">'+E(r[1])+'</td></tr>'}).join('');
  var fund=(o.fund||[]).map(function(f){return '<tr style="background:'+f[3]+'"><td style="padding:6px 10px;border-left:5px solid '+f[2]+';color:'+f[2]+';font-weight:700">'+E(f[0])+'</td><td style="padding:6px 10px;text-align:right;font-weight:700">'+E(f[1])+'</td></tr>'}).join('');
- return '<div style="font-family:Arial,Helvetica,sans-serif;max-width:560px;margin:auto;border:1px solid #d1d5db;border-radius:12px;overflow:hidden;color:#12202b"><div style="background:linear-gradient(100deg,#0b2a4a,#087f5b);color:#fff;padding:14px 16px"><img src="https://hqrafoundation.github.io/hqrafoundation/icon-192.png" width="46" height="46" style="vertical-align:middle;border-radius:50%;background:#fff;margin-right:10px"><b style="font-size:20px;vertical-align:middle">HQRA FOUNDATION</b><div style="font-size:13px;margin-top:4px;color:#bfeede">'+E(o.heading)+'</div></div><div style="padding:14px 16px"><p style="margin:0 0 10px">Dear <b>'+E(o.name)+'</b>,<br>'+E(o.intro)+'</p><table style="width:100%;border-collapse:collapse;font-size:14px">'+rows+'</table>'
+ return '<div style="font-family:Arial,Helvetica,sans-serif;max-width:560px;margin:auto;border:1px solid #d1d5db;border-radius:12px;overflow:hidden;color:#12202b"><div style="background:linear-gradient(100deg,#0b2a4a,#087f5b);color:#fff;padding:14px 16px"><img src="https://hqra-foundation.github.io/hqrafoundation/icon-192.png" width="46" height="46" style="vertical-align:middle;border-radius:50%;background:#fff;margin-right:10px"><b style="font-size:20px;vertical-align:middle">HQRA FOUNDATION</b><div style="font-size:13px;margin-top:4px;color:#bfeede">'+E(o.heading)+'</div></div><div style="padding:14px 16px"><p style="margin:0 0 10px">Dear <b>'+E(o.name)+'</b>,<br>'+E(o.intro)+'</p><table style="width:100%;border-collapse:collapse;font-size:14px">'+rows+'</table>'
  +(fund?'<div style="margin:12px 0 4px;font-weight:700;color:#0b2a4a">Fund Distribution</div><table style="width:100%;border-collapse:collapse;font-size:14px">'+fund+'</table>':'')
  +'<div style="margin-top:12px;background:#0b2a4a;color:#fff;border-radius:8px;padding:10px 12px;font-size:16px"><b>'+E(o.totalLabel)+': BDT '+fm(o.paisa)+'</b></div><p style="font-size:12px;color:#64748b;margin:12px 0 0">Please report any discrepancy to the Foundation within 14 days. This is a computer-generated receipt.<br>HQRA Foundation • '+MAIL+'</p></div></div>'}
 function fundLines(p,months,date,off){var fr=(window.hqFR?hqFR(months,date):1/16),f=Math.round(p*fr),b=p-f,m,g,h;if(off){m=Math.round(b/2);g=b-m;h=0}else{m=Math.round(b*.45);g=Math.round(b*.45);h=b-m-g}
@@ -4547,7 +4547,7 @@ window.hqDueList=function(){var b=document.getElementById('hqDueBody');if(!b)ret
  window.__hqDue=l;
  b.innerHTML=l.length?'<div class="small-muted" style="margin-bottom:6px">বকেয়া আছে: '+l.length+' জন • মোট '+money(l.reduce(function(a,x){return a+x.d},0))+'</div>'+l.map(function(x,k){return '<div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid rgba(127,127,127,.3)"><div style="flex:1;min-width:0"><b style="font-size:13px">'+esc(x.m.name)+'</b><div style="font-size:11px;opacity:.7">বকেয়া '+money(x.d)+'</div></div><button class="gray" style="padding:6px 10px;font-size:12px" onclick="hqDueWa('+k+')">📲 মনে করান</button></div>'}).join(''):'<p class="notice">এখন কারো বকেয়া নেই। 🎉</p>'};
 window.hqDueWa=function(k){var x=(window.__hqDue||[])[k];if(!x)return;var ph=String(x.m.phone||'').replace(/\D/g,'');if(!ph){alert('এই সদস্যের ফোন নম্বর নেই।');return}if(ph.startsWith('0'))ph='88'+ph;else if(!ph.startsWith('880'))ph='880'+ph;
- var t='আসসালামু আলাইকুম '+x.m.name+',\nHQRA ফাউন্ডেশনে আপনার মাসিক জমা '+money(x.d)+' বকেয়া আছে। সদস্য অ্যাপের "অনলাইনে জমা দিন" থেকে বিকাশে জমা দিতে পারবেন।\n🌐 https://hqrafoundation.github.io/hqrafoundation/\nজাযাকাল্লাহ।';
+ var t='আসসালামু আলাইকুম '+x.m.name+',\nHQRA ফাউন্ডেশনে আপনার মাসিক জমা '+money(x.d)+' বকেয়া আছে। সদস্য অ্যাপের "অনলাইনে জমা দিন" থেকে বিকাশে জমা দিতে পারবেন।\n🌐 https://hqra-foundation.github.io/hqrafoundation/\nজাযাকাল্লাহ।';
  var u='https://wa.me/'+ph+'?text='+encodeURIComponent(t);if(window.HQRA_OPEN&&window.HQRA_OPEN.open&&window.hqOpenUrl)hqOpenUrl(u);else window.open(u,'_blank')};
 })();
 </script>
