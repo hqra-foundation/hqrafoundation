@@ -3776,5 +3776,21 @@ function build(){var b=document.querySelector('#mk .mk-b'),d=document.querySelec
  d.innerHTML=['x'].concat(bs).map(function(_,i){return '<i class="'+(i===0?'on':'')+'"></i>'}).join('');
  if(bs.length){tm=setInterval(function(){var im=b.querySelectorAll('.mk-bi'),dt=d.querySelectorAll('i');if(!im.length)return;bi=(bi+1)%(im.length+1);[].forEach.call(im,function(x,k){x.classList.toggle('on',k===bi-1)});b.classList.toggle('img',bi>0);[].forEach.call(dt,function(x,k){x.classList.toggle('on',k===bi)})},4500)}}
 setInterval(build,2500);setTimeout(build,400)})();</script>
-<style id="hq-mkban-css">#mk .mk-b{overflow:hidden}#mk .mk-bi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;opacity:0;transition:opacity .5s;pointer-events:none}#mk .mk-bi.on{opacity:1}#mk .mk-b.img .mk-bt,#mk .mk-b.img .mk-bs{visibility:hidden}</style></body>
+<style id="hq-mkban-css">#mk .mk-b{overflow:hidden}#mk .mk-bi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;opacity:0;transition:opacity .5s;pointer-events:none}#mk .mk-bi.on{opacity:1}#mk .mk-b.img .mk-bt,#mk .mk-b.img .mk-bs{visibility:hidden}</style><style id="hqra-chat-modern">
+/* সদস্য অ্যাপ: পরিষ্কার ও আধুনিক চ্যাট */
+#chat .section-title h2{font-size:18px;color:#12352d}
+#chat .cbox{background:#e9f0ec;border-radius:20px;padding:14px 10px 16px;gap:10px;min-height:52vh}
+#chat .cmsg{max-width:84%;padding:10px 14px 8px;font-size:16px;line-height:1.6;border-radius:18px;box-shadow:0 1px 2px rgba(16,40,32,.10);font-family:"Noto Sans Bengali",Arial,sans-serif}
+#chat .cmsg small{font-size:11px;opacity:1;margin-top:5px;text-align:right}
+#chat .cme{background:#0b6b4f!important;color:#fff!important;border:0!important;border-bottom-right-radius:5px}
+#chat .cme small{color:#cdeee0!important}
+#chat .cad{background:#fff!important;color:#17211e!important;border:1px solid #d5e0da!important;border-bottom-left-radius:5px}
+#chat .cad small{color:#5b6b63!important;text-align:left}
+#chat .empty{color:#41504b!important;background:#fff;border-radius:14px;padding:16px;text-align:center;font-size:15px}
+#chat .cin{background:#fff!important;border-top:1px solid #dbe6df;padding:10px;border-radius:18px 18px 0 0;gap:10px;align-items:flex-end;box-shadow:0 -4px 16px rgba(16,40,32,.08)}
+#chat .cin textarea{font-size:16px!important;min-height:46px;height:46px;border-radius:23px!important;padding:11px 16px!important;line-height:1.4}
+#chat .cin button{background:#0b6b4f!important;color:#fff!important;border-radius:23px!important;padding:0 20px!important;height:46px;font-size:15px!important}
+#chat .hqchips button{background:#fff!important;color:#0b6b4f!important;border:1px solid #bcd6c9!important;border-radius:16px!important;font-size:13.5px!important;padding:7px 12px!important;white-space:nowrap}
+</style>
+</body>
 </html>

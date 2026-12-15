@@ -4748,6 +4748,167 @@ window.hqraExcel=function(){try{var r=makeXlsx(),a=document.createElement('a');a
 window.__hqXlBuild=makeXlsx;
 function btn(){var g=document.querySelector('#home .hqra-quick-grid');if(!g||g.querySelector('[data-xl]'))return;var b=document.createElement('button');b.setAttribute('data-xl','1');b.setAttribute('onclick','hqraExcel()');b.innerHTML='<i>📊</i><b>এক্সেল হিসাব</b>';g.appendChild(b)}
 setInterval(btn,1500);setTimeout(btn,500)})();</script>
+<style id="hqra-admin-polish">
+/* গোছানো অ্যাডমিন: শুধু চেহারা ও মেনু, হিসাবের লজিক অপরিবর্তিত */
+.mg-title{font-size:12.5px;font-weight:800;color:#0b6b4f;letter-spacing:.3px;margin:16px 2px 8px;display:flex;align-items:center;gap:8px}
+.mg-title:first-of-type{margin-top:2px}.mg-title:after{content:"";flex:1;height:1px;background:#dfe9e4}
+.mg-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#moreSheet .mg-grid button{display:flex;align-items:center;gap:10px;text-align:left;background:#fff!important;color:#17211e!important;border:1px solid #e1e8e4!important;border-radius:16px!important;padding:13px 12px!important;font-weight:700;font-size:14px;box-shadow:0 2px 8px rgba(16,40,32,.05)}
+#moreSheet .mg-grid button i{font-style:normal;width:34px;height:34px;border-radius:11px;background:#e8f4ee;display:flex;align-items:center;justify-content:center;font-size:17px;flex:none}
+#moreSheet h3{font-size:18px}
+.seg{display:flex;gap:6px;background:#e8efeb;border-radius:14px;padding:5px;margin:0 0 14px;position:sticky;top:0;z-index:5}
+.seg button{flex:1;border:0!important;background:transparent!important;color:#41504b!important;font-weight:800;font-size:13.5px;padding:10px 6px!important;border-radius:10px!important;box-shadow:none!important}
+.seg button.on{background:#0b6b4f!important;color:#fff!important}
+.dz{border:1px solid #f0c9c9;background:#fff6f6;border-radius:16px;padding:4px 12px;margin:6px 0 14px}
+.dz summary{font-weight:800;color:#9b1c1c;padding:12px 2px;cursor:pointer;list-style:none}
+.dz summary::-webkit-details-marker{display:none}
+.dz .card{box-shadow:none;border-color:#f0c9c9}
+</style>
+<script id="hqra-admin-polish-js">
+(function(){
+ function $(s,r){return (r||document).querySelector(s)}
+ /* ১) "আরও মেনু": কম-দরকারি অপশন (কার্যক্রম, ইভেন্ট, গ্যালারি, দান) সরানো, বাকিগুলো গ্রুপ করা */
+ function buildMore(){
+  var sh=$('#moreSheet');if(!sh||sh.dataset.mg)return;
+  var inner=sh.firstElementChild;if(!inner)return;
+  var old=inner.querySelector('div[style*="grid"]');if(!old)return;
+  function t(ic,tx,on){return '<button onclick="'+on+'"><i>'+ic+'</i>'+tx+'</button>'}
+  var profit="moreGo('adminAccess');setTimeout(function(){var c=document.getElementById('hqBizCard');if(c)c.scrollIntoView({behavior:'smooth'})},400)";
+  var html=
+   '<div class="mg-title">হিসাব ও টাকা</div><div class="mg-grid">'+
+    t('▣','সব লেনদেন',"moreGo('transactions')")+
+    t('💳','অ্যাকাউন্ট',"moreGo('accounts')")+
+    t('💸','বিকাশ',"moreGo('bkash')")+
+    t('📈','লাভ ও উত্তোলন',profit)+
+   '</div><div class="mg-title">সদস্য ও যোগাযোগ</div><div class="mg-grid">'+
+    '<button onclick="moreGo(\'chatAdmin\')" id="moreChatBtn"><i>💬</i>সদস্যদের বার্তা</button>'+
+    t('📞','যোগাযোগ',"moreGo('contact')")+
+   '</div><div class="mg-title">ফাউন্ডেশন ও নিরাপত্তা</div><div class="mg-grid">'+
+    t('🏛️','ফাউন্ডেশন তথ্য',"moreGo('about')")+
+    t('🔐','অ্যাডমিন',"moreGo('adminAccess')")+
+    t('⚙','রিপোর্ট ও সেটিংস',"moreGo('settings')")+
+   '</div>';
+  old.outerHTML='<div id="mgWrap">'+html+'</div>';
+  sh.dataset.mg='1';
+ }
+ /* ২) রিপোর্ট/সেটিংস পাতা: ৩টি ভাগে সাজানো */
+ function buildSettings(){
+  var s=document.getElementById('settings');if(!s||s.dataset.mg)return;
+  var cards=[].slice.call(s.children).filter(function(c){return c.classList&&c.classList.contains('card')});
+  if(!cards.length)return;
+  var g={rep:[],man:[],safe:[],danger:[]};
+  cards.forEach(function(c){
+   var h=(c.querySelector('h2')||{}).textContent||'';
+   if(/মাসিক রিপোর্ট/.test(h))g.rep.push(c);
+   else if(/হিসাব মুছুন|ডাটা মুছুন/.test(h))g.danger.push(c);
+   else if(/ব্যাকআপ|PIN/.test(h))g.safe.push(c);
+   else g.man.push(c);
+  });
+  var seg=document.createElement('div');seg.className='seg';
+  seg.innerHTML='<button data-g="rep" class="on">📊 রিপোর্ট</button><button data-g="man">🏛️ ব্যবস্থাপনা</button><button data-g="safe">🛡️ ব্যাকআপ</button>';
+  s.insertBefore(seg,s.firstChild);
+  var dz=document.createElement('details');dz.className='dz';dz.innerHTML='<summary>⚠️ ঝুঁকিপূর্ণ কাজ (সাবধানে)</summary>';
+  g.danger.forEach(function(c){dz.appendChild(c)});
+  s.appendChild(dz);
+  function show(k){
+   [].forEach.call(seg.children,function(b){b.classList.toggle('on',b.dataset.g===k)});
+   ['rep','man','safe'].forEach(function(x){g[x].forEach(function(c){c.style.display=(x===k)?'':'none'})});
+   dz.style.display=(k==='safe'&&g.danger.length)?'':'none';
+  }
+  seg.addEventListener('click',function(e){var b=e.target.closest('button');if(b){e.stopPropagation();show(b.dataset.g)}});
+  show('rep');s.dataset.mg='1';
+ }
+ /* ৩) হোমের ট্যাব-সারি থেকে বাড়তি লেখা মেলানো ও ছোট পরিষ্কার-পরিচ্ছন্নতা */
+ function init(){try{buildMore();buildSettings()}catch(e){console.warn('admin-polish',e)}}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+ window.addEventListener('load',init);
+})();
+</script>
+<style id="hqra-admin-extra-css">
+#hqExtra{margin:4px 0 14px}
+.hx-card{background:#fff;border:1px solid #e1e8e4;border-radius:18px;padding:13px 14px;margin:0 0 12px;box-shadow:0 2px 10px rgba(16,40,32,.06);color:#17211e}
+.hx-card h3{margin:0 0 8px;font-size:16px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.hx-card h3 small{font-weight:700;font-size:12px;color:#b91c1c;background:#fdeaea;border-radius:10px;padding:3px 9px}
+.hx-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #edf1ef}
+.hx-row:first-of-type{border-top:0}
+.hx-row b{flex:1;font-size:14px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hx-row span{font-weight:800;color:#b91c1c;font-size:13.5px}
+.hx-row button{background:#0b6b4f;color:#fff;border:0;border-radius:10px;padding:7px 11px;font-weight:800;font-size:12.5px}
+.hx-more{width:100%;margin-top:8px;background:#eef5f1;color:#0b6b4f;border:0;border-radius:12px;padding:10px;font-weight:800}
+.hx-btn{width:100%;background:#0b6b4f;color:#fff;border:0;border-radius:14px;padding:13px;font-weight:800;font-size:14.5px}
+.hx-ok{color:#0b6b4f;font-weight:800}.hx-mut{color:#6b7a74;font-size:13px;margin-top:4px}
+.hx-bar{height:9px;border-radius:6px;background:#e5ece8;overflow:hidden;margin:8px 0 4px}.hx-bar i{display:block;height:100%;background:#0b6b4f;border-radius:6px}
+</style>
+<script id="hqra-admin-extra-js">
+(function(){
+ var showAll=false,push={n:null,t:0,err:''};
+ function bn(n){return String(n).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d]})}
+ function dueList(){
+  var out=[];try{(typeof members!=='undefined'?members:[]).forEach(function(m,i){var d=duesDue(m);if(d>0)out.push({i:i,m:m,d:d})})}catch(e){}
+  out.sort(function(a,b){return b.d-a.d});return out;
+ }
+ window.hqXRemindDue=function(i){
+  var m=members[i];if(!m)return;var d=duesDue(m);
+  var t='আসসালামু আলাইকুম '+m.name+',\nHQRA ফাউন্ডেশনে আপনার মাসিক জমার বকেয়া '+money(d)+'।\nঅনুগ্রহ করে সুবিধামতো সময়ে পরিশোধ করে দিন।\n🌐 অ্যাপে হিসাব দেখুন: https://hqra-foundation.github.io/hqrafoundation/\nজাযাকাল্লাহু খাইরান।';
+  var u=waUrl(m,t);if(!u){alert('এই সদস্যের ফোন নম্বর নেই।');return}openUrl(u);
+ };
+ window.hqXToggleDue=function(){showAll=!showAll;render(true)};
+ window.hqXGoLogins=function(){
+  try{showTab('adminAccess')}catch(e){}
+  setTimeout(function(){var el=document.getElementById('memberLoginStatus');var c=el&&el.closest('.card');if(c)c.scrollIntoView({behavior:'smooth',block:'start'})},450);
+ };
+ window.hqXLoadPush=async function(){
+  try{
+   if(typeof hqraCloudSession==='undefined'||!hqraCloudSession){push.err='ক্লাউডে লগইন নেই';render(true);return}
+   var l=await hqraList('hqra_fcmTokens');
+   push.n=l.filter(function(x){return Array.isArray(x.tokens)&&x.tokens.length>0}).length;push.err='';push.t=Date.now();
+  }catch(e){push.err='পড়া যায়নি';}
+  render(true);
+ };
+ function render(force){
+  var home=document.getElementById('home');if(!home)return;
+  var host=document.getElementById('hqExtra');
+  if(!host){var g=home.querySelector('.hqra-quick-grid');if(!g)return;host=document.createElement('div');host.id='hqExtra';g.parentNode.insertBefore(host,g.nextSibling)}
+  if(home.classList.contains('hidden')&&!force)return;
+  var L=dueList(),tot=L.reduce(function(s,x){return s+x.d},0),N=(typeof members!=='undefined'?members:[]).length;
+  var show=showAll?L:L.slice(0,5);
+  var h='<div class="hx-card"><h3>⏰ বকেয়া সদস্য'+(L.length?'<small>'+bn(L.length)+' জন • '+money(tot)+'</small>':'')+'</h3>';
+  if(!L.length)h+='<div class="hx-ok">✓ আজ কোনো সদস্যের বকেয়া নেই</div>';
+  else{
+   show.forEach(function(x){h+='<div class="hx-row"><b>'+esc(x.m.name)+'</b><span>'+money(x.d)+'</span><button onclick="hqXRemindDue('+x.i+')">💬 রিমাইন্ডার</button></div>'});
+   if(L.length>5)h+='<button class="hx-more" onclick="hqXToggleDue()">'+(showAll?'কম দেখান':'সব '+bn(L.length)+' জন দেখুন')+'</button>';
+  }
+  h+='</div>';
+  h+='<div class="hx-card"><h3>🔑 সদস্য লগইন ও বার্তা</h3><div class="hx-mut">৩৩ জনের লগইন তৈরি করুন এবং প্রতিজনের নাম-পাসওয়ার্ডসহ হোয়াটসঅ্যাপ বার্তা কপি করুন।</div><button class="hx-btn" style="margin-top:10px" onclick="hqXGoLogins()">লগইন তৈরি ও বার্তা পাঠান ›</button></div>';
+  h+='<div class="hx-card"><h3>🔔 নোটিফিকেশন চালু</h3>';
+  if(push.n==null)h+='<div class="hx-mut">'+(push.err?esc(push.err):'কতজন সদস্যের ফোনে পুশ চালু আছে দেখুন।')+'</div><button class="hx-btn" style="margin-top:10px" onclick="hqXLoadPush()">সংখ্যা দেখুন</button>';
+  else{var p=N?Math.round(push.n*100/N):0;h+='<div><span class="hx-ok" style="font-size:20px">'+bn(push.n)+'</span> / '+bn(N)+' জন</div><div class="hx-bar"><i style="width:'+Math.min(100,p)+'%"></i></div><div class="hx-mut">বাকিদের লগইন করে নোটিফিকেশন "Allow" দিতে বলুন।</div><button class="hx-more" onclick="hqXLoadPush()">🔄 রিফ্রেশ</button>'}
+  h+='</div>';
+  if(host._h!==h){host.innerHTML=h;host._h=h}
+ }
+ function tick(){try{render(false)}catch(e){console.warn('hx',e)}}
+ setInterval(tick,3000);window.addEventListener('load',function(){setTimeout(function(){tick();try{if(typeof hqraCloudSession!=='undefined'&&hqraCloudSession)hqXLoadPush()}catch(e){}},2500)});
+})();
+</script>
+<style id="hqra-chat-modern-admin">
+/* অ্যাডমিন: পরিষ্কার ও আধুনিক চ্যাট */
+#chatAdmin .chat-row{background:#fff!important;color:#17211e!important;border:1px solid #dfe9e4!important;border-radius:16px!important;padding:13px 14px!important;box-shadow:0 2px 8px rgba(16,40,32,.06)}
+#chatAdmin .chat-row b{font-size:15.5px;color:#12352d}
+#chatAdmin .chat-row small{color:#5b6b63!important;font-size:13px;max-width:60vw}
+#chatAdmin .chat-badge{background:#dc2626;font-size:12.5px}
+#chatAdmin #chatNew{background:#fff!important;color:#17211e!important;border:1px solid #cfdcd5!important;border-radius:14px!important;padding:12px!important;font-size:15px}
+#chatThread>div:first-child b{font-size:17px;color:#12352d}
+.cbox2{background:#e9f0ec;border-radius:20px;padding:14px 10px!important;gap:10px!important;max-height:58vh}
+.cm2{max-width:84%!important;padding:10px 14px 8px!important;font-size:16px!important;line-height:1.6!important;border-radius:18px!important;box-shadow:0 1px 2px rgba(16,40,32,.10);font-family:"Noto Sans Bengali",Arial,sans-serif}
+.cm2 small{font-size:11px!important;opacity:1!important;margin-top:5px!important}
+.cm-me{background:#0b6b4f!important;color:#fff!important;border:0!important;border-bottom-right-radius:5px!important}
+.cm-me small{color:#cdeee0!important;text-align:right}
+.cm-mem{background:#fff!important;color:#17211e!important;border:1px solid #d5e0da!important;border-bottom-left-radius:5px!important}
+.cm-mem small{color:#5b6b63!important}
+.cin2{background:#fff;border-radius:26px;padding:7px;border:1px solid #cfdcd5;align-items:flex-end}
+.cin2{flex-wrap:nowrap!important}.cin2 textarea{min-width:0;background:#fff!important;color:#17211e!important;border:0!important;font-size:16px!important;height:46px!important;padding:11px 12px!important;outline:none}
+.cin2 button{background:#0b6b4f!important;color:#fff!important;border-radius:22px!important;padding:0 20px!important;height:44px;font-size:15px}
+</style>
 </body>
 
 </html>
