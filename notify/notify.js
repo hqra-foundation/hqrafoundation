@@ -65,7 +65,7 @@ const money=n=>'৳ '+Number(n||0).toLocaleString('en-US');
     const s=d.data(),ids=(Array.isArray(s.notices)?s.notices:[]).map(n=>String(n.title||'')+'|'+String(n.date||''));
     next[d.id]=ids;
     if(first)continue; // প্রথমবার পুরনো নোটিশ পাঠানো হবে না
-    const old=new Set(seen[d.id]||[]);const fresh=(Array.isArray(s.notices)?s.notices:[]).filter(n=>!old.has(String(n.title||'')+'|'+String(n.date||'')));
+    const old=new Set(seen[d.id]||[]);const fresh=(Array.isArray(s.notices)?s.notices:[]).filter(n=>!n.silent&&!old.has(String(n.title||'')+'|'+String(n.date||'')));
     if(fresh.length){nTitle=String(fresh[fresh.length-1].title||'');const ok=await push(d.id,'নতুন নোটিশ',nTitle);if(ok)nOk++;else if(global.__noTok)nNo++}
   }
   if(nOk+nNo>0)await tg('📢 নতুন নোটিশ: '+nTitle+'\nফোনে পাঠানো হয়েছে: '+nOk+' জন\nনোটিফিকেশন চালু নেই: '+nNo+' জন');
@@ -109,5 +109,4 @@ const money=n=>'৳ '+Number(n||0).toLocaleString('en-US');
   }catch(e){console.log('বকেয়া: '+e.message)}
   console.log('ok');
 })().catch(e=>{console.error(e);process.exit(1)});
-
-    
+                                                                   
