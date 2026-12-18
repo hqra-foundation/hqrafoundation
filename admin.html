@@ -355,7 +355,7 @@ setTimeout(()=>{try{hqFixNode(document.body)}catch(e){}},500);
       <button class="hero-settings" onclick="showTab('settings',this)">⚙</button>
     </div>
     <div class="hero-curve-content">
-      <div class="hero-greeting">السلام عليكم ورحمة الله وبركاته</div>
+      <div class="hero-greeting">صلوا على الحبيب ! صلى الله على محمد</div>
       <div class="hero-caption">ফাউন্ডেশনের আর্থিক সারসংক্ষেপ</div>
       <div class="hero-balance-row"><span>মোট ব্যালেন্স</span><b id="balance">৳ 0</b></div>
       <div class="hero-stats">
@@ -1249,7 +1249,9 @@ function deleteMember(id){if(confirm("সদস্যটি মুছে ফে�
 function memberPrintBase(title,body){const logo=(document.querySelector(".brand-mark img")||{}).src||"";const w=window.open("","_blank","width=900,height=700");if(!w){alert("প্রিন্ট উইন্ডো খোলা যায়নি। ব্রাউজারের Pop-up অনুমতি দিন।");return}w.document.open();w.document.write(`<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><style>@page{size:A4;margin:12mm}*{box-sizing:border-box}body{font-family:Arial,"Noto Sans Bengali",sans-serif;color:#111!important;background:#fff;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}.head{text-align:center;border-bottom:2px solid #087f5b;padding-bottom:10px;margin-bottom:16px}.head img{width:72px;height:72px;object-fit:contain}.head h1{margin:3px 0;font-size:22px}.head p{margin:2px;color:#60706a}.photo{width:135px;height:165px;object-fit:cover;border:1px solid #ccd8d3;border-radius:8px}.box{border:1px solid #d5e0db;border-radius:10px;padding:14px}.grid{display:grid;grid-template-columns:150px 1fr;gap:18px}.row{padding:7px 0;border-bottom:1px solid #edf1ef}.row b{display:inline-block;width:125px}.sign{display:grid;grid-template-columns:1fr 1fr;gap:70px;margin-top:55px}.sign div{text-align:center;border-top:1px solid #555;padding-top:6px;font-size:12px}.foot{text-align:center;margin-top:18px;color:#78837f;font-size:10px}@media print{button{display:none}}</style>
 
 </head><body><div class="head">${logo?`<img src="${logo}" alt="HQRA Foundation Logo">`:""}<h1>HQRA FOUNDATION</h1><p>অফিসিয়াল সদস্য নথি</p></div>${body}<div class="sign"><div>সদস্যের স্বাক্ষর</div><div>অনুমোদনকারীর স্বাক্ষর</div></div><div class="foot">প্রিন্ট: ${new Date().toLocaleString("bn-BD")}</div></body></html>`);w.document.close();w.onload=()=>setTimeout(()=>w.print(),350)}
-function printMemberCard(id){const m=members.find(x=>x.id===id);if(!m)return;const no=memberNoFor(m,members.indexOf(m));const body=`<div style="max-width:600px;margin:0 auto"><div class="box"><div class="grid">${m.photo?`<img class="photo" src="${m.photo}" alt="সদস্যের ছবি">`:`<div class="photo" style="display:flex;align-items:center;justify-content:center;font-size:42px">👤</div>`}<div><h2 style="margin:0 0 5px">সদস্য পরিচয়পত্র</h2><div class="row"><b>সদস্য নম্বর</b>${esc(no)}</div><div class="row"><b>নাম</b>${esc(m.name)}</div><div class="row"><b>মোবাইল</b>${esc(m.phone||"নেই")}</div><div class="row"><b>ধরন / পদ</b>${esc(m.memberType||"সদস্য")}</div><div class="row"><b>যোগদানের তারিখ</b>${esc(m.joinDate||"নেই")}</div></div></div><div class="row"><b>ঠিকানা</b>${esc(m.address||"নেই")}</div></div></div>`;memberPrintBase("HQRA Foundation - সদস্য কার্ড",body)}
+function printMemberCard(id){const m=members.find(x=>x.id===id);if(!m)return;const no=memberNoFor(m,members.indexOf(m));const lg=(document.querySelector(".brand-mark img")||{}).src||"";const sh=Number(m.shares||0);
+ hqCardRender({name:m.name,no:no,join:m.joinDate||"",sharesTxt:(typeof sh==="number"?sh:0).toLocaleString("bn-BD")+" টি",photo:m.photo&&/^data:image\//.test(m.photo)?m.photo:"",logo:lg}).then(d=>{
+  memberPrintBase("HQRA Foundation - সদস্য কার্ড",`<style>.cdw{width:85.6mm;margin:0 auto 8mm;display:block}.cdw img{width:100%;display:block;border-radius:3mm}@page{margin:10mm}</style><div style="text-align:center"><div class="cdw"><img src="${d.front}" alt=""></div><div class="cdw"><img src="${d.back}" alt=""></div></div>`)}).catch(()=>alert("কার্ড বানানো যায়নি।"))}
 function printMemberProfile(id){const m=members.find(x=>x.id===id);if(!m)return;const no=memberNoFor(m,members.indexOf(m));const body=`<div class="box"><div class="grid">${m.photo?`<img class="photo" src="${m.photo}" alt="সদস্যের ছবি">`:`<div class="photo" style="display:flex;align-items:center;justify-content:center;font-size:42px">👤</div>`}<div><h2 style="margin:0 0 8px">সদস্য প্রোফাইল</h2><div class="row"><b>সদস্য নম্বর</b>${esc(no)}</div><div class="row"><b>পূর্ণ নাম</b>${esc(m.name)}</div><div class="row"><b>মোবাইল</b>${esc(m.phone||"নেই")}</div><div class="row"><b>ধরন / পদ</b>${esc(m.memberType||"নেই")}</div><div class="row"><b>যোগদানের তারিখ</b>${esc(m.joinDate||"নেই")}</div><div class="row"><b>মোট প্রদান</b>${money(memberTotal(m.name))}</div><div class="row"><b>শেয়ার</b>${Number(m.shares||0)} টি</div><div class="row"><b>শেয়ার তারিখ</b>${esc(m.shareDate||"নেই")}</div><div class="row"><b>সিডিউল</b>${esc(m.shareSchedule||"নেই")}</div></div></div><div class="row"><b>ঠিকানা</b>${esc(m.address||"নেই")}</div>${m.note?`<div class="row"><b>নোট</b>${esc(m.note)}</div>`:""}</div>`;memberPrintBase("HQRA Foundation - সদস্য প্রোফাইল",body)}
 function printMemberRegister(){const rows=members.map((m,i)=>`<tr><td>${i+1}</td><td>${m.photo?`<img src="${m.photo}" style="width:45px;height:55px;object-fit:cover;border-radius:5px">`:"👤"}</td><td><b>${esc(m.name)}</b><br><small>${esc(memberNoFor(m,i))}</small></td><td>${esc(m.phone||"")}</td><td>${esc(m.memberType||"")}</td><td>${esc(m.joinDate||"")}</td><td>${esc(m.address||"")}</td><td>${money(memberTotal(m.name))}</td></tr>`).join("")||`<tr><td colspan="8" style="text-align:center;padding:25px">কোনো সদস্য নেই।</td></tr>`;const body=`<h2 style="text-align:center;margin:8px 0 14px">সদস্য রেজিস্টার</h2><table style="width:100%;border-collapse:collapse;font-size:10px"><thead><tr><th>নং</th><th>ছবি</th><th>নাম / সদস্য নম্বর</th><th>মোবাইল</th><th>ধরন / পদ</th><th>যোগদান</th><th>ঠিকানা</th><th>মোট প্রদান</th></tr></thead><tbody>${rows}</tbody></table><style>th,td{border:1px solid #cfdad5;padding:5px;vertical-align:top}th{background:#eef7f3;text-align:left}</style>`;memberPrintBase("HQRA Foundation - সদস্য রেজিস্টার",body)}
 function renderReport(){
@@ -6602,7 +6604,7 @@ window.hqKycOcr=async function(dataUrl,prog){
 </style>
 <script id="hqra-admin-v3-js">
 (function(){
- var SALAM='ﺍَﻟﺴَّﻼَﻡْ ﻋَﻠَﻴْــــــــــــــــــــﻜُﻢْ ﻭَ ﺭَﺣْﻤَﺔُ ﺍﻟﻠﮧِ ﻭَﺑَﺮَﻛَﺎﺗُﻪ';
+ var SALAM='صلوا على الحبيب ! صلى الله على محمد';
  function $(s){return document.querySelector(s)}
  function salam(){var g=$('#home .hero-greeting');if(g&&g.textContent!==SALAM){g.setAttribute('dir','rtl');g.textContent=SALAM}}
  var wdN=0;
@@ -6680,6 +6682,72 @@ window.hqKycOcr=async function(dataUrl,prog){
  };
 })();
 
+</script>
+<script id="hqcard">(function(){
+ var W=1280,H=793,F="'Noto Sans Bengali','Hind Siliguri',sans-serif",GOLD='#d9b24c';
+ function li(src){return new Promise(function(r){if(!src)return r(null);var i=new Image();i.onload=function(){r(i)};i.onerror=function(){r(null)};i.src=src})}
+ function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+ /* Code128-B */
+ var P=['212222','222122','222221','121223','121322','131222','122213','122312','132212','221213','221312','231212','112232','122132','122231','113222','123122','123221','223211','221132','221231','213212','223112','312131','311222','321122','321221','312212','322112','322211','212123','212321','232121','111323','131123','131321','112313','132113','132311','211313','231113','231311','112133','112331','132131','113123','113321','133121','313121','211331','231131','213113','213311','213131','311123','311321','331121','312113','312311','332111','314111','221411','431111','111224','111422','121124','121421','141122','141221','112214','112412','122114','122411','142112','142211','241211','221114','413111','241112','134111','111242','121142','121241','114212','124112','124211','411212','421112','421211','212141','214121','412121','111143','111341','131141','114113','114311','411113','411311','113141','114131','311141','411131','211412','211214','211232','2331112'];
+ function bars(t){var s=String(t),codes=[104],sum=104;for(var i=0;i<s.length;i++){var v=s.charCodeAt(i)-32;if(v<0||v>94)v=0;codes.push(v);sum+=v*(i+1)}codes.push(sum%103);codes.push(106);return codes.map(function(c){return P[c]}).join('')}
+ function ctx(){var cv=document.createElement('canvas');cv.width=W;cv.height=H;return[cv,cv.getContext('2d')]}
+ function bg(c,dark){
+  var g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,'#0f6a4d');g.addColorStop(.5,'#0a4d3d');g.addColorStop(1,'#0b3a36');
+  rr(c,0,0,W,H,46);c.fillStyle=g;c.fill();
+  c.save();rr(c,0,0,W,H,46);c.clip();
+  c.strokeStyle='rgba(255,255,255,.05)';c.lineWidth=2;for(var k=0;k<14;k++){c.beginPath();c.moveTo(W*.55+k*14,0);c.bezierCurveTo(W*.9,H*.2+k*6,W*.6,H*.5,W+40,H*.35+k*10);c.stroke()}
+  for(var k2=0;k2<12;k2++){c.beginPath();c.moveTo(-20,H*.78+k2*8);c.bezierCurveTo(W*.2,H*.65+k2*10,W*.3,H*.95,W*.5,H+10);c.stroke()}
+  c.restore();
+ }
+ function wm(c,lg){c.save();c.globalAlpha=.16;c.beginPath();c.arc(W/2,H/2+10,230,0,7);c.lineWidth=8;c.strokeStyle='#9fd3b8';c.stroke();if(lg){c.beginPath();c.arc(W/2,H/2+10,225,0,7);c.clip();c.globalAlpha=.12;c.drawImage(lg,W/2-225,H/2-215,450,450)}c.restore()}
+ function frame(c){c.lineWidth=8;var g=c.createLinearGradient(0,0,W,0);g.addColorStop(0,'#f1d98a');g.addColorStop(.5,'#b88a2a');g.addColorStop(1,'#f1d98a');c.strokeStyle=g;rr(c,4,4,W-8,H-8,44);c.stroke()}
+ function logo(c,lg,cx,cy,r){c.save();c.beginPath();c.arc(cx,cy,r+6,0,7);c.fillStyle='#e8f3ee';c.fill();c.beginPath();c.arc(cx,cy,r,0,7);c.clip();c.fillStyle='#fff';c.fillRect(cx-r,cy-r,2*r,2*r);if(lg)c.drawImage(lg,cx-r,cy-r,2*r,2*r);c.restore()}
+ function fit(c,txt,mw,font,min){var s=font;do{c.font='bold '+s+'px '+F;if(c.measureText(txt).width<=mw)break;s-=2}while(s>min);return s}
+ function wrap(c,txt,mw,maxl){var words=String(txt).split(/\s+/),ln=[''];words.forEach(function(w){var t=(ln[ln.length-1]+' '+w).trim();if(c.measureText(t).width>mw&&ln[ln.length-1])ln.push(w);else ln[ln.length-1]=t});return ln.slice(0,maxl)}
+ window.hqCardRender=async function(o){
+  try{if(document.fonts&&document.fonts.load){await Promise.all([document.fonts.load('700 30px "Noto Sans Bengali"','অআক১২৩'),document.fonts.load('400 30px "Noto Sans Bengali"','অআক১২৩')])}}catch(e){}
+  var lg=await li(o.logo),ph=await li(o.photo),qi=null;
+  try{var sv=window.HQ_QR?window.HQ_QR('HQRA-MEMBER:'+o.no,200):'';if(sv)qi=await li('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(sv))}catch(e){}
+  var a=ctx(),cv=a[0],c=a[1];
+  /* সামনে */
+  bg(c);wm(c,lg);frame(c);
+  logo(c,lg,115,115,52);
+  c.fillStyle='#fff';c.textBaseline='alphabetic';var fs=fit(c,'এইচকিউরা (HQRA) ফাউন্ডেশন',900,46,30);c.fillText('এইচকিউরা (HQRA) ফাউন্ডেশন',205,108);
+  c.fillStyle=GOLD;c.font='500 34px '+F;c.fillText('ডিজিটাল সদস্য কার্ড',205,155);
+  c.fillStyle=GOLD;c.fillRect(205,175,1010,2);
+  c.save();rr(c,66,218,252,318,26);c.clip();c.fillStyle='rgba(255,255,255,.9)';c.fillRect(66,218,252,318);
+  if(ph){var s=Math.max(252/ph.width,318/ph.height),dw=ph.width*s,dh=ph.height*s;c.drawImage(ph,66+(252-dw)/2,218+(318-dh)/2,dw,dh)}else{c.fillStyle='#8aa';c.font='110px sans-serif';c.textAlign='center';c.fillText('👤',192,420);c.textAlign='left'}
+  c.restore();c.lineWidth=6;c.strokeStyle=GOLD;rr(c,66,218,252,318,26);c.stroke();
+  c.fillStyle='#fff';var nm=String(o.name||'-').toUpperCase();var f=46;c.font='bold '+f+'px '+F;var ln=wrap(c,nm,560,2);if(ln.length>1){f=44;c.font='bold '+f+'px '+F;ln=wrap(c,nm,560,2)}
+  ln.forEach(function(t,i){c.fillText(t,365,282+i*58)});var y=282+ln.length*58+30;
+  c.font='400 33px '+F;c.fillStyle='#f4f8f6';c.fillText('সদস্য নং: '+(o.no||'-'),365,y+36);c.fillText('যোগদান: '+(o.join||'-'),365,y+36+54);
+  c.fillStyle='#fff';rr(c,948,216,270,270,26);c.fill();c.lineWidth=5;c.strokeStyle=GOLD;rr(c,948,216,270,270,26);c.stroke();
+  if(qi)c.drawImage(qi,964,232,238,238);
+  c.fillStyle='#e9f1ee';c.font='400 24px '+F;c.textAlign='center';c.fillText('তথ্য যাচাই করতে স্ক্যান করুন',1083,525);c.textAlign='left';
+  rr(c,62,668,246,60,30);c.fillStyle='rgba(40,150,100,.45)';c.fill();c.lineWidth=2.5;c.strokeStyle='#6fe0a8';c.stroke();
+  c.fillStyle='#fff';c.font='500 30px '+F;c.fillText('✓  সদস্য সক্রিয়',96,708);
+  c.textAlign='right';c.font='400 30px '+F;c.fillText('শেয়ার: '+(o.sharesTxt||'-'),880,708);
+  c.fillStyle=GOLD;c.fillRect(1000,668,215,2);c.fillStyle='#fff';c.fillText('কর্তৃপক্ষের স্বাক্ষর',1215,716);c.textAlign='left';
+  var front=cv.toDataURL('image/png');
+  /* পেছনে */
+  var b=ctx();cv=b[0];c=b[1];bg(c);wm(c,lg);
+  c.fillStyle='rgba(5,45,40,.75)';c.fillRect(0,44,W,150);
+  frame(c);logo(c,lg,115,118,52);
+  c.fillStyle='#fff';c.font='bold 46px '+F;c.fillText('এইচকিউরা (HQRA) ফাউন্ডেশন',205,132);c.fillStyle=GOLD;c.fillRect(205,160,580,2);
+  c.fillStyle=GOLD;c.font='bold 40px '+F;c.textAlign='center';c.fillText('শর্তাবলী ও নির্দেশাবলী',W/2,295);c.textAlign='left';
+  rr(c,62,312,1156,190,22);c.fillStyle='rgba(255,255,255,.1)';c.fill();c.lineWidth=2.5;c.strokeStyle='rgba(217,178,76,.8)';c.stroke();
+  var T=['এই কার্ডটি শুধুমাত্র এইচকিউরা (HQRA) ফাউন্ডেশনের নিবন্ধিত সদস্যের জন্য প্রযোজ্য।','কার্ডটি হস্তান্তরযোগ্য নয় এবং শুধুমাত্র অফিশিয়াল ও সাংগঠনিক কাজে ব্যবহারযোগ্য।','কার্ডটি হারিয়ে গেলে অনুগ্রহ করে ফাউন্ডেশনের অফিসে যোগাযোগ করুন।'];
+  c.fillStyle='#fff';c.font='400 29px '+F;T.forEach(function(t,i){c.beginPath();c.arc(96,364+i*52,5,0,7);c.fill();c.fillText(t,118,374+i*52)});
+  c.strokeStyle=GOLD;c.lineWidth=2;c.beginPath();c.moveTo(380,544);c.lineTo(620,544);c.moveTo(660,544);c.lineTo(900,544);c.stroke();c.save();c.translate(640,544);c.rotate(Math.PI/4);c.fillStyle=GOLD;c.fillRect(-9,-9,18,18);c.restore();
+  var L=[['ইমেইল: ',o.email||'hqrafoundation1226@gmail.com'],['ওয়েবসাইট: ',o.site||'hqra-foundation.github.io'],['ঠিকানা: ',o.addr||'ঢাকা, বাংলাদেশ']];
+  if(o.phone)L.unshift(['জরুরি যোগাযোগ: ',o.phone]);
+  c.textAlign='center';var y0=L.length>3?590:614;L.forEach(function(r,i){var t1=r[0],t2=r[1];c.font='400 28px '+F;var w1=c.measureText(t1).width,w2=c.measureText(t2).width,x=W/2-(w1+w2)/2;c.textAlign='left';c.fillStyle=GOLD;c.fillText(t1,x,y0+i*44);c.fillStyle='#fff';c.fillText(t2,x+w1,y0+i*44)});
+  rr(c,62,636,268,76,14);c.fillStyle='#fff';c.fill();c.fillStyle='#fff';c.font='400 24px '+F;c.textAlign='center';c.fillText('সদস্যের স্বাক্ষর',196,750);c.textAlign='left';
+  c.fillStyle='#fff';rr(c,968,640,250,92,10);c.fill();var bs=bars(o.no||'HQRA'),tw=0;for(var i=0;i<bs.length;i++)tw+=+bs[i];var bw=Math.min(3,206/tw),x=988;c.fillStyle='#000';for(i=0;i<bs.length;i++){var wv=(+bs[i])*bw;if(i%2===0)c.fillRect(x,648,wv,50);x+=wv}
+  c.fillStyle='#000';c.font='400 22px '+F;c.textAlign='center';c.fillText(o.no||'',1093,724);c.textAlign='left';
+  return{front:front,back:cv.toDataURL('image/png')};
+ };
+})();
 </script>
 </body>
 
